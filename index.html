@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Caroxa – Support</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --amber: #D4820A;
+      --amber-light: #F5A623;
+      --amber-pale: #FFF3DC;
+      --brown: #3D1F0A;
+      --cream: #FAF6EE;
+      --warm-bg: #1A1208;
+      --darker: #100D06;
+      --card: #1E1710;
+      --card2: #241E12;
+      --border: rgba(212,130,10,0.18);
+      --text: #D6C9A8;
+      --muted: #6B5A3A;
+      --red: #C0392B;
+      --sepia: #8B6914;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--darker);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,130,10,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 100%, rgba(192,57,43,0.05) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    header {
+      position: relative;
+      background: linear-gradient(180deg, #0E0A04 0%, var(--darker) 100%);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--red), var(--amber), #F5D78E, var(--amber), var(--red));
+      background-size: 200% 100%;
+      animation: shimmer 6s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 44px 24px 36px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .app-icon {
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+    }
+
+    .header-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 5vw, 38px);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+
+    .header-text h1 span { color: var(--amber-light); }
+
+    .header-text .sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .header-scan {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212,130,10,0.4), transparent);
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 24px 100px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tagline {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--amber-light);
+      border-radius: 8px;
+      padding: 24px 28px;
+      margin-bottom: 48px;
+    }
+
+    .hero-tagline p { margin-bottom: 0; font-size: 15px; line-height: 1.85; }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(11px, 1.8vw, 13px);
+      color: var(--amber-light);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--red);
+      padding: 14px 20px;
+      margin: 52px 0 20px;
+      border-radius: 0 6px 6px 0;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    h3 {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--amber-light);
+      margin: 24px 0 12px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      opacity: 0.75;
+    }
+
+    p { color: var(--text); margin-bottom: 14px; }
+    strong { color: #F5E6C0; font-weight: 600; }
+
+    a {
+      color: var(--amber-light);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(245,166,35,0.3);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    a:hover { color: #fff; border-color: var(--amber-light); }
+
+    ul { list-style: none; padding: 0; margin-bottom: 14px; }
+    ul li {
+      padding: 9px 12px 9px 36px;
+      position: relative;
+      color: var(--text);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 12px;
+      color: var(--amber-light);
+      font-size: 13px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+      margin: 16px 0 24px;
+    }
+
+    .feat-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 16px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .feat-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 12px;
+      margin: 16px 0 24px;
+    }
+
+    .tool-card {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+
+    .tool-card .tool-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      color: #F5E6C0;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .tool-card p {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      color: #F0E0B0;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: left;
+      padding: 18px 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: background 0.2s;
+    }
+
+    .faq-question:hover { background: rgba(212,130,10,0.06); }
+
+    .faq-question .arrow {
+      color: var(--amber-light);
+      font-size: 18px;
+      transition: transform 0.3s;
+      flex-shrink: 0;
+    }
+
+    .faq-question.open .arrow { transform: rotate(90deg); }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+
+    .faq-answer.open { max-height: 500px; }
+
+    .faq-answer-inner {
+      padding: 14px 22px 18px;
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.75;
+      border-top: 1px solid var(--border);
+    }
+
+    .info-card {
+      background: var(--card2);
+      border: 1px solid rgba(212,130,10,0.22);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 12px;
+    }
+
+    .contact-box {
+      background: var(--card2);
+      border: 1px solid rgba(212,130,10,0.25);
+      border-radius: 8px;
+      padding: 28px 32px;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .contact-box .email-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--amber-light), var(--amber));
+      color: #1A0D00;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 13px 28px;
+      border-radius: 6px;
+      border-bottom: none;
+      margin: 16px 0 8px;
+      transition: opacity 0.2s, transform 0.1s;
+      letter-spacing: 0.5px;
+    }
+
+    .contact-box .email-btn:hover { opacity: 0.88; transform: translateY(-1px); color: #1A0D00; border-bottom: none; }
+
+    .links-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 8px 18px;
+      font-size: 12px;
+      color: var(--text);
+      letter-spacing: 1px;
+      border-bottom: 1px solid var(--border);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .link-pill:hover { color: #fff; border-color: var(--amber-light); }
+
+    footer {
+      margin-top: 80px;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    footer p {
+      font-family: 'Playfair Display', serif;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .footer-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin: 16px auto;
+      max-width: 300px;
+    }
+
+    @media (max-width: 500px) {
+      .header-inner { padding: 28px 16px 24px; gap: 16px; }
+      .container { padding: 32px 16px 60px; }
+      .features-grid, .tools-grid { grid-template-columns: 1fr 1fr; }
+      .contact-box { padding: 20px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <!-- Caroxa icon: grid/carousel concept -->
+    <div class="app-icon">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="8" width="84" height="84" rx="16" fill="none" stroke="#D4820A" stroke-width="2"/>
+        <rect x="8" y="8" width="84" height="84" rx="16" fill="rgba(212,130,10,0.04)"/>
+        <rect x="16" y="18" width="28" height="28" rx="5" fill="none" stroke="#F5A623" stroke-width="2"/>
+        <rect x="56" y="18" width="28" height="28" rx="5" fill="none" stroke="#C0392B" stroke-width="2"/>
+        <rect x="16" y="54" width="28" height="28" rx="5" fill="none" stroke="#C0392B" stroke-width="2"/>
+        <rect x="56" y="54" width="28" height="28" rx="5" fill="none" stroke="#F5A623" stroke-width="2"/>
+        <rect x="20" y="22" width="20" height="20" rx="3" fill="rgba(245,166,35,0.1)"/>
+        <rect x="60" y="22" width="20" height="20" rx="3" fill="rgba(192,57,43,0.1)"/>
+        <rect x="20" y="58" width="20" height="20" rx="3" fill="rgba(192,57,43,0.1)"/>
+        <rect x="60" y="58" width="20" height="20" rx="3" fill="rgba(245,166,35,0.1)"/>
+      </svg>
+    </div>
+    <div class="header-text">
+      <h1>Caro<span>xa</span></h1>
+      <div class="sub">Support Center — Help &amp; FAQ</div>
+    </div>
+  </div>
+  <div class="header-scan"></div>
+</header>
+
+<div class="container">
+
+  <div class="hero-tagline">
+    <p>
+      Welcome to <strong>Caroxa Support</strong>. We're here to help you create stunning Instagram carousels, collages, stories, and more. Browse the FAQ below, explore tips for a beautiful feed, or reach out to us directly.
+    </p>
+  </div>
+
+  <!-- APP OVERVIEW -->
+  <h2>About Caroxa</h2>
+  <p>Caroxa is the ultimate all-in-one app for Instagram creators. Design seamless carousels, beautiful collages, Stories, Reels covers, highlight icons, and plan your entire grid — all without any design skills required.</p>
+
+  <div class="features-grid">
+    <div class="feat-item"><div class="feat-dot" style="background:#F5A623;"></div>Instagram Carousel Maker</div>
+    <div class="feat-item"><div class="feat-dot" style="background:#C0392B;"></div>Photo Collage &amp; Layouts</div>
+    <div class="feat-item"><div class="feat-dot" style="background:#D4820A;"></div>Story &amp; Reels Templates</div>
+    <div class="feat-item"><div class="feat-dot" style="background:#F5A623;"></div>Highlight Cover Designer</div>
+    <div class="feat-item"><div class="feat-dot" style="background:#8B6914;"></div>Grid Planner &amp; Feed Preview</div>
+    <div class="feat-item"><div class="feat-dot" style="background:#C0392B;"></div>Drag-and-Drop Editor</div>
+    <div class="feat-item"><div class="feat-dot" style="background:#F5A623;"></div>Text, Filters &amp; Adjustments</div>
+    <div class="feat-item"><div class="feat-dot" style="background:#D4820A;"></div>No Watermark Export</div>
+  </div>
+
+  <!-- CORE TOOLS -->
+  <h2>Core Tools Overview</h2>
+  <p>Each tool in Caroxa is built specifically for Instagram's formats and dimensions.</p>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-name">Carousel Maker</div>
+      <p>Design multi-slide posts that flow seamlessly. Align photos across frames and preview the swipe effect before exporting.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Collage Builder</div>
+      <p>Dozens of grid and editorial-style layouts. Mix photos, add text, and create posts that stop the scroll.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Stories &amp; Reels</div>
+      <p>Matching templates across all Instagram formats — keep your profile cohesive from posts to highlights.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Grid Planner</div>
+      <p>Preview how posts will look on your profile before publishing. Drag, rearrange, and plan your feed visually.</p>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <h2>Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      How do I create an Instagram carousel?
+      <span class="arrow">▸</span>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        Tap <strong>Carousel Maker</strong> from the home screen and select the number of slides you want. Import your photos, align them across frames using the smart alignment guides, and use the swipe preview to see exactly how your carousel will look on Instagram. When ready, export all slides and upload them directly to Instagram as a multi-photo post.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      How do I make a photo collage?
+      <span class="arrow">▸</span>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        Tap <strong>Collage</strong> on the home screen and choose a layout template — from minimal grids to bold editorial styles. Import your photos into the slots, then use the editor to add text, adjust filters, and fine-tune spacing. Caroxa automatically sizes everything to Instagram's exact post dimensions.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      How do I design Instagram Story or Reels cover templates?
+      <span class="arrow">▸</span>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        Go to <strong>Stories &amp; Reels</strong> from the home screen. Browse the template library and pick a style that matches your feed aesthetic. Customize text, colors, and photos using the editor, then export at the correct Story/Reels dimensions (9:16). You can use matching templates across posts, stories, and highlights to keep your profile cohesive.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      How do I create custom Instagram highlight covers?
+      <span class="arrow">▸</span>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        Open the <strong>Highlight Cover Designer</strong> from the home screen. Choose from the aesthetic template library or start from a blank canvas. Customize icons, backgrounds, and colors to match your profile theme. Export each cover as a square image, then upload it to your Instagram highlights directly from your camera roll.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      How does the Grid Planner work?
+      <span class="arrow">▸</span>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        The <strong>Grid Planner</strong> lets you upload or design upcoming posts and see exactly how they'll look arranged on your Instagram profile grid before you publish them. Drag and rearrange posts to find the perfect sequence, ensuring your feed maintains a consistent visual theme and color palette.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      Where are my designs and photos saved?
+      <span class="arrow">▸</span>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        All designs you create and photos you export with Caroxa are saved <strong>directly to your device's Camera Roll / Photos library</strong>. Caroxa does not upload, access, or store your photos or design projects on any external server.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      Why does Caroxa need access to my photo library?
+      <span class="arrow">▸</span>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        <strong>Photo library access</strong> is required so you can import your photos into carousels, collages, stories, and other designs. Exported designs are also saved back to your camera roll. You can manage this permission at any time in <strong>Settings → Privacy → Photos</strong> on your iPhone.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      What is Caroxa Pro and how do I subscribe?
+      <span class="arrow">▸</span>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        Caroxa Pro unlocks the full template library, all collage layouts, advanced editor tools, and removes all watermarks from your exports. You can subscribe directly inside the app — all payments are processed securely through the <strong>Apple App Store</strong>. We never have access to your payment card or billing details.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      How do I cancel my Caroxa Pro subscription?
+      <span class="arrow">▸</span>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        Subscriptions are managed entirely by Apple. You can cancel at any time via <strong>Settings → [Your Name] → Subscriptions</strong> on your iPhone. Select Caroxa Pro and tap <strong>Cancel Subscription</strong>. Your Pro access remains active until the end of the current billing period.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      I was charged but Pro features aren't unlocked — what do I do?
+      <span class="arrow">▸</span>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        First, tap the <strong>Restore Purchases</strong> button inside the app (found in the subscription or settings screen). This re-syncs your purchase with the App Store. If the issue persists after restoring, please email us at <a href="mailto:support@vaykr.qzz.io">support@vaykr.qzz.io</a> and we'll get it resolved quickly.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      The app crashed or a template isn't working — how do I report it?
+      <span class="arrow">▸</span>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        Please email us at <a href="mailto:support@vaykr.qzz.io">support@vaykr.qzz.io</a> with a brief description of the issue, your iPhone model, and your iOS version. This helps us identify and fix the problem as quickly as possible. We aim to respond within <strong>5 business days</strong>.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      How do I request deletion of my data?
+      <span class="arrow">▸</span>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        You can request deletion of any personal data associated with your account (e.g., subscription records) by emailing us at <a href="mailto:support@vaykr.qzz.io">support@vaykr.qzz.io</a> with the subject line <strong>"Data Deletion Request"</strong>. We will process your request within 30 days.
+      </div>
+    </div>
+  </div>
+
+  <!-- TIPS -->
+  <h2>Tips for a Beautiful Instagram Feed</h2>
+  <ul>
+    <li>Use the <strong>Grid Planner</strong> before publishing — seeing all posts together reveals color clashes you'd miss one post at a time.</li>
+    <li>Design your <strong>carousel slides</strong> with a consistent color palette so they feel like a cohesive set when swiped through.</li>
+    <li>Match your <strong>highlight covers</strong> to your feed's dominant colors for an instantly polished profile look.</li>
+    <li>Use the <strong>Story templates</strong> that match your recent post aesthetic — a unified look across formats builds a stronger brand identity.</li>
+    <li>For <strong>photo dumps and mood boards</strong>, try the editorial collage layouts — they turn random shots into intentional collections.</li>
+    <li>Always export at <strong>full resolution</strong> — Instagram compresses images, so starting with the highest quality preserves sharpness.</li>
+    <li>Use <strong>before &amp; after carousel posts</strong> for tutorials, transformations, or product reveals — they consistently drive high engagement.</li>
+  </ul>
+
+  <!-- USEFUL LINKS -->
+  <h2>Useful Links</h2>
+  <div class="info-card">
+    <p>Key documents and resources for Caroxa.</p>
+    <div class="links-row">
+      <a href="#" class="link-pill">🔒 Privacy Policy</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" class="link-pill">📄 Terms of Use (EULA)</a>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <h2>Contact Support</h2>
+  <div class="contact-box">
+    <p>Can't find the answer you're looking for? Our support team is happy to help.</p>
+    <a href="mailto:support@vaykr.qzz.io" class="email-btn">
+      ✉ support@vaykr.qzz.io
+    </a>
+    <p style="color: var(--muted); font-size: 13px; margin-bottom: 0;">We aim to respond to all inquiries within 5 business days.</p>
+  </div>
+
+  <footer>
+    <div class="footer-line"></div>
+    <p>© 2026 Caroxa &nbsp;·&nbsp; All Rights Reserved &nbsp;·&nbsp; Instagram Carousel Maker</p>
+    <div class="footer-line"></div>
+  </footer>
+
+</div>
+
+<script>
+  function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const isOpen = answer.classList.contains('open');
+    document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+    document.querySelectorAll('.faq-question').forEach(b => b.classList.remove('open'));
+    if (!isOpen) {
+      answer.classList.add('open');
+      btn.classList.add('open');
+    }
+  }
+</script>
+
+</body>
+</html>
